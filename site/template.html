@@ -136,7 +136,7 @@ figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-to
 /* Fig. 6, redrawn: the lines stretch with the column, the text keeps its size */
 .chart { font-size: 11px; line-height: 1; color: var(--muted); }
 .chart .title { margin: 0 0 14px; font-size: 12px; font-weight: bold; color: var(--text); }
-.plot { position: relative; height: 230px; margin: 0 8px 0 30px; }
+.plot { position: relative; height: 230px; margin: 0 8px; }
 .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .plot line, .plot polyline { vector-effect: non-scaling-stroke; }
 .plot .grid { stroke: var(--rule); stroke-width: 1; }
@@ -145,8 +145,7 @@ figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-to
 .plot polyline.sold { stroke: var(--sold); }
 .plot polyline.released { stroke: var(--released); }
 .plot polyline.model { stroke: var(--model); stroke-dasharray: 6 4; stroke-linecap: butt; }
-.plot .y, .plot .x, .plot .lab { position: absolute; white-space: nowrap; }
-.plot .y { right: 100%; margin-right: 6px; transform: translateY(-50%); }
+.plot .x, .plot .lab { position: absolute; white-space: nowrap; }
 .plot .x { top: 100%; margin-top: 6px; transform: translateX(-50%); }
 .plot .lab { color: var(--text); }
 .plot .lab.above { transform: translateY(-100%); margin-top: -4px; }
@@ -156,7 +155,7 @@ figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-to
 .plot .lab.sold::before { border-color: var(--sold); }
 .plot .lab.released::before { border-color: var(--released); }
 .plot .lab.model::before { border-top-style: dashed; border-color: var(--model); }
-.chart .xtitle { margin: 24px 8px 0 30px; text-align: center; }
+.chart .xtitle { margin: 24px 8px 0; text-align: center; }
 
 blockquote { margin: 12px 0 14px; padding: 4px 12px; border-left: 3px solid var(--rule); background: var(--code); }
 blockquote p { margin: 0; }
