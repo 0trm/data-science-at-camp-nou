@@ -124,7 +124,7 @@ On average, **~40% of seats** for matches at Spotify Camp Nou are released in th
 
 With SmartBooking, users do not select seats but an **area of the stadium** instead, and the club allocates seats in that area a few days before the match.
 
-At its core, a **prediction model** for "tickets available to sell" was built based on *Seient Lliure* predictions for each area of the stadium across different time horizons (72, 48, 24, and 0 hours before the match), using features that characterize: match (day, competition, date and time), rival (historical and current ELO score, record, special rivalry, etc.), stadium areas, holidays, and more.
+At its core, a **prediction model** for "tickets available to sell" was built based on *Seient Lliure* predictions for each area of the stadium across different time horizons (72, 48, 24, and 0 hours before the match), using features of the match, the rival and the stadium area.
 
 <details>
 <summary>Model details</summary>
@@ -134,7 +134,6 @@ At its core, a **prediction model** for "tickets available to sell" was built ba
 | **Target** | Seats available to sell per stadium area, i.e. member seats released through *Seient Lliure* |
 | **Horizons** | 72, 48, 24 and 0 hours before kick-off |
 | **Approach** | Supervised regression, one prediction per area and horizon |
-| **Features** | Match (day, competition, days to match, league winner already known), rival (league position, ELO/FIFA ranking, derby or *Clásico*), Barça form and injuries, historical sales, releases and prices, member and zone profiles, web navigation, weather, holidays, external events |
 | **Evaluation** | 85% accuracy, against 65% for domain experts' estimates, 45% for historical averages and 15% for a random guess |
 | **Team** | Built with an external AI/ML agency; I brought the domain expertise and worked with the agency team on scoping, features, roadmap, production and maintenance |
 
@@ -145,8 +144,6 @@ Business results: on average **10% more tickets sold per season**, plus a **40% 
 - Maximizing ticket sales through availability **forecasting** – possible to sell tickets in advance regardless of when members release them
 - Enabling **dynamic pricing** strategies due to a higher commercialization timespan
 - Unlocking **cross & up-selling** and new sales channels (via APIs) by bridging native outdated systems
-
-> **Code companion:** [dynamic-pricing](https://github.com/0trm/dynamic-pricing) is a public re-implementation of a ticket-pricing engine of this kind, on synthetic data: a demand forecast per match and seating zone, a revenue-maximizing price search, and a human approval step, with its evaluation reproducible from the repo.
 
 ---
 
